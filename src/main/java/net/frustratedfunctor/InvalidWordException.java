@@ -1,0 +1,7 @@
+package net.frustratedfunctor;
+
+public class InvalidWordException extends RuntimeException {
+    public InvalidWordException(String message) {
+        super(message);
+    }
+}
