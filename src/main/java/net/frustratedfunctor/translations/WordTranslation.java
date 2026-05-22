@@ -1,8 +1,8 @@
-package net.frustratedfunctor;
+package net.frustratedfunctor.translations;
 
 import java.util.List;
 
-public record WordDefinition(
+public record WordTranslation(
         String word,
         List<String> definitions
 ) {

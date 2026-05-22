@@ -1,4 +1,4 @@
-package net.frustratedfunctor;
+package net.frustratedfunctor.translations;
 
 
 import jakarta.ws.rs.GET;
@@ -18,9 +18,8 @@ public class WordTranslationResource {
 
     @GET
     @Produces(MediaType.APPLICATION_JSON)
-    public WordDefinition translate(@RestQuery("q") String word) throws Exception {
-        final var definition = words.translate(word);
-        return definition;
+    public WordTranslation translate(@RestQuery("q") String word) {
+        return words.translate(word);
     }
 
 }
