@@ -5,11 +5,11 @@ info:
 
 http:
   method: GET
-  url: http://localhost:8080/translate?q=voiture
+  url: http://localhost:8080/words/:word/translation
   params:
-    - name: q
+    - name: word
       value: voiture
-      type: query
+      type: path
   auth: inherit
 
 settings:
