@@ -1,0 +1,19 @@
+info:
+  name: Translate a word
+  type: http
+  seq: 1
+
+http:
+  method: GET
+  url: http://localhost:8080/translate?q=voiture
+  params:
+    - name: q
+      value: voiture
+      type: query
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
