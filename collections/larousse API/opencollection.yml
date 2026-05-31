@@ -2,6 +2,25 @@ opencollection: 1.0.0
 
 info:
   name: larousse API
+config:
+  proxy:
+    inherit: true
+    config:
+      protocol: http
+      hostname: ""
+      port: ""
+      auth:
+        username: ""
+        password: ""
+      bypassProxy: ""
+
+request:
+  variables:
+    - name: api.base_url
+      value: https://lang.frustrated-labs.net
+      disabled: true
+    - name: api.base_url
+      value: http://localhost:8080
 bundled: false
 extensions:
   bruno:

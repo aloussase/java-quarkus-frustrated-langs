@@ -5,10 +5,10 @@ info:
 
 http:
   method: GET
-  url: http://localhost:8080/words/:word/translation
+  url: "{{api.base_url}}/words/:word/translation"
   params:
     - name: word
-      value: voiture
+      value: grenouille
       type: path
   auth: inherit
 

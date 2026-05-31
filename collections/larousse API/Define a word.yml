@@ -1,0 +1,19 @@
+info:
+  name: Define a word
+  type: http
+  seq: 2
+
+http:
+  method: GET
+  url: "{{api.base_url}}/words/:word/definition"
+  params:
+    - name: word
+      value: chien
+      type: path
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
