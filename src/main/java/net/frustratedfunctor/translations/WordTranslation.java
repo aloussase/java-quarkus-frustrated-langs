@@ -4,6 +4,6 @@ import java.util.List;
 
 public record WordTranslation(
         String word,
-        List<String> definitions
+        List<String> translations
 ) {
 }

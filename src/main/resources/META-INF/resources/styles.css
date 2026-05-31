@@ -1,0 +1,41 @@
+main {
+    max-width: 60%;
+    margin: auto;
+    margin-top: 48px;
+    min-height: 90vh;
+
+    h1 {
+        text-align: center;
+    }
+}
+
+fieldset {
+    width: 100%;
+
+    input, button {
+        width: 100%;
+        margin-bottom: 2px;
+    }
+}
+
+form {
+    margin-bottom: 10px;
+}
+
+.card {
+    padding: 0.4rem !important;
+}
+
+footer {
+    padding: 1rem;
+    background-color: black;
+    min-height: 10vh;
+    color: white;
+    text-align: center;
+}
+
+@media only screen and (max-width: 600px) {
+    main {
+        max-width: 90%;
+    }
+}

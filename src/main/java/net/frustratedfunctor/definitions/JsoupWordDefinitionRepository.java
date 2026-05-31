@@ -22,7 +22,7 @@ public class JsoupWordDefinitionRepository implements WordDefinitionRepository {
                     .map(Element::ownText)
                     .toList();
         } catch (Exception e) {
-            Log.error("Error while fetching word definitions", e);
+            Log.error("Error while fetching word translations", e);
             return new ArrayList<>();
         }
     }

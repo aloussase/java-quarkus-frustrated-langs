@@ -14,7 +14,7 @@ public class WordTranslationService {
 
     public WordTranslation translate(String word) {
         if (word == null || word.isEmpty()) {
-            throw new InvalidWordException("The word cannot be empty");
+            throw new InvalidWordException("The word cannot be empty:" + word);
         }
 
         final var wordDefs = repository.translationsForWord(word);

@@ -1,0 +1,87 @@
+{@net.frustratedfunctor.ui.WordTranslationsDefinitions  translationsDefinitions}
+<!DOCTYPE html>
+<html lang="en">
+<meta charset="UTF-8">
+<meta name="description" content="Translations and definitions service for French and English">
+<title>Frustrated Langs</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<script defer src="https://analytics.frustrated-labs.net/script.js"
+        data-website-id="ac647826-77cd-48d0-b184-2da490b4adb4"></script>
+<script defer src="https://analytics.frustrated-labs.net/recorder.js"
+        data-website-id="ac647826-77cd-48d0-b184-2da490b4adb4" data-sample-rate="0.15" data-mask-level="moderate"
+        data-max-duration="300000"></script>
+<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/picnic">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+      integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+      crossorigin="anonymous" referrerpolicy="no-referrer"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/solid.min.css"
+      integrity="sha512-EHa6vH03/Ty92WahM0/tet1Qicl76zihDCkBnFhN3kFGQkC+mc86d7V+6y2ypiLbk3h0beZAGdUpzfMcb06cMg=="
+      crossorigin="anonymous" referrerpolicy="no-referrer"/>
+<style>
+</style>
+<body>
+
+<header>
+    <nav class="demo">
+        <a href="#" class="brand">
+            <img class="logo" src="/logo.png" alt="logo"/>
+            <span>Frustrated Langs</span>
+        </a>
+
+        <!-- responsive-->
+        <input id="bmenub" type="checkbox" class="show">
+        <label for="bmenub" class="burger pseudo button">&#8801;</label>
+
+        <div class="menu">
+            <a href="#" class="pseudo button">About</a>
+            <a href="#" class="pseudo button">API</a>
+            <a href="#" class="button">Contribute</a>
+        </div>
+    </nav>
+</header>
+
+<main class="">
+    <h1>Frustrated Langs</h1>
+
+    <div class="card">
+        <small
+                style="margin-bottom: 3px;"
+                data-tooltip="We currently only support French to English"
+                class="tooltip-bottom">
+            <i class="fa-solid fa-info"></i>
+            Search for a word in the box below.
+        </small>
+        <form method="POST" action="/ui/getTranslationsDefinitions">
+            <fieldset>
+                <label class="stack"><input name="word" type="text" placeholder="Jambon..."></label>
+                <button class="stack">Let's Go!</button>
+            </fieldset>
+        </form>
+        {#if translationsDefinitions && !translationsDefinitions.translations.empty}
+        <div id="translations">
+            <h2>Translations</h2>
+            {#each translationsDefinitions.translations}
+            <span class="stack pseudo button">{it}</span>
+            {/each}
+        </div>
+        {/if}
+        {#if translationsDefinitions && !translationsDefinitions.definitions.empty}
+        <div id="definitions">
+            <h2>Definitions</h2>
+            {#each translationsDefinitions.definitions}
+            <span class="stack pseudo button">{it}</span>
+            {/each}
+        </div>
+        {/if}
+    </div>
+</main>
+
+<footer>
+    <small>Copyright 2026 Alexander Goussas</small>
+    <br>
+    <small>Made with Quarkus and k8s and <3</small>
+</footer>
+
+</body>
+</html>

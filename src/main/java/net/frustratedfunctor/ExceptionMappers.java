@@ -7,7 +7,7 @@ import org.jboss.resteasy.reactive.server.ServerExceptionMapper;
 final public class ExceptionMappers {
     @ServerExceptionMapper
     public RestResponse<Void> mapException(InvalidWordException ex) {
-        Log.info("Got bad word");
+        Log.infof("Got bad word: %s", ex.getMessage());
         return RestResponse.status(400);
     }
 }
