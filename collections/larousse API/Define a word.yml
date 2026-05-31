@@ -8,7 +8,7 @@ http:
   url: "{{api.base_url}}/words/:word/definition"
   params:
     - name: word
-      value: chien
+      value: voiture
       type: path
   auth: inherit
 

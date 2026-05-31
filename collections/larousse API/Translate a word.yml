@@ -8,7 +8,7 @@ http:
   url: "{{api.base_url}}/words/:word/translation"
   params:
     - name: word
-      value: grenouille
+      value: voiture
       type: path
   auth: inherit
 
