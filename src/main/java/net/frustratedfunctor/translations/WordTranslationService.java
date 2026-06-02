@@ -2,22 +2,23 @@ package net.frustratedfunctor.translations;
 
 import jakarta.enterprise.context.ApplicationScoped;
 import net.frustratedfunctor.InvalidWordException;
+import net.frustratedfunctor.core.Lang;
 
 @ApplicationScoped
 public class WordTranslationService {
 
-    private final WordTranslationRepository repository;
+    private final LanguageAwareTranslationsRepository repository;
 
-    public WordTranslationService(WordTranslationRepository repository) {
+    public WordTranslationService(LanguageAwareTranslationsRepository repository) {
         this.repository = repository;
     }
 
-    public WordTranslation translate(String word) {
+    public WordTranslation translate(String word, String lang) {
         if (word == null || word.isEmpty()) {
             throw new InvalidWordException("The word cannot be empty:" + word);
         }
 
-        final var wordDefs = repository.translationsForWord(word);
+        final var wordDefs = repository.translationsForWord(word, Lang.parseOrDefault(lang));
 
         return new WordTranslation(
                 word,

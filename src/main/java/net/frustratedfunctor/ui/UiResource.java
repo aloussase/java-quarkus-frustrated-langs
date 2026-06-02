@@ -40,7 +40,7 @@ public class UiResource {
             @FormParam("lang") String lang
     ) throws Exception {
         final var encodedWord = URLEncoder.encode(word, StandardCharsets.UTF_8);
-        final var f1 = exec.submit(() -> translations.translate(encodedWord).translations());
+        final var f1 = exec.submit(() -> translations.translate(encodedWord, lang).translations());
         final var f2 = exec.submit(() -> definitions.define(encodedWord, lang).definitions());
         // TODO: Handle error
         final var data = new WordTranslationsDefinitions(f1.get(), f2.get());

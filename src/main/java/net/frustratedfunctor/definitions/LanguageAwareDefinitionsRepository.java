@@ -1,12 +1,10 @@
 package net.frustratedfunctor.definitions;
 
-import jakarta.annotation.Priority;
 import jakarta.enterprise.context.ApplicationScoped;
 import net.frustratedfunctor.core.Lang;
 
 import java.util.List;
 
-@Priority(1)
 @ApplicationScoped
 public class LanguageAwareDefinitionsRepository implements WordDefinitionRepository {
     private final FrenchWordDefinitionRepository french;

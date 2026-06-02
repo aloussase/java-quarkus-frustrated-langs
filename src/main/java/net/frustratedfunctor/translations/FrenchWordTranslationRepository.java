@@ -9,7 +9,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 @ApplicationScoped
-public class JsoupWordTranslationRepository implements WordTranslationRepository {
+public class FrenchWordTranslationRepository implements WordTranslationRepository {
 
     @Override
     public List<String> translationsForWord(String word) {
