@@ -22,7 +22,7 @@ public class FrenchWordDefinitionRepository implements WordDefinitionRepository 
                     .map(Element::ownText)
                     .toList();
         } catch (Exception e) {
-            Log.error("Error while fetching word translations", e);
+            Log.error("Error while fetching word definitions", e);
             return new ArrayList<>();
         }
     }

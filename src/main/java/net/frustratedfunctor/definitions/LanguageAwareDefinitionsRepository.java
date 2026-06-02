@@ -10,9 +10,11 @@ import java.util.List;
 @ApplicationScoped
 public class LanguageAwareDefinitionsRepository implements WordDefinitionRepository {
     private final FrenchWordDefinitionRepository french;
+    private final GermanWordDefinitionRepository german;
 
-    public LanguageAwareDefinitionsRepository(FrenchWordDefinitionRepository french) {
+    public LanguageAwareDefinitionsRepository(FrenchWordDefinitionRepository french, GermanWordDefinitionRepository german) {
         this.french = french;
+        this.german = german;
     }
 
     @Override
@@ -23,7 +25,7 @@ public class LanguageAwareDefinitionsRepository implements WordDefinitionReposit
     public List<String> definitionsForWord(String word, String lang) {
         return switch (Lang.parseOrDefault(lang)) {
             case French -> french.definitionsForWord(word);
-            case German -> List.of("OOPS! NOT IMPLEMENTED");
+            case German -> german.definitionsForWord(word);
         };
     }
 }
