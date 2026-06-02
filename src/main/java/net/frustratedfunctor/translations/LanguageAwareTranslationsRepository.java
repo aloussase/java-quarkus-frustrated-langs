@@ -8,9 +8,11 @@ import java.util.List;
 @ApplicationScoped
 public class LanguageAwareTranslationsRepository implements WordTranslationRepository {
     private final FrenchWordTranslationRepository french;
+    private final GermanWordTranslationRepository german;
 
-    public LanguageAwareTranslationsRepository(FrenchWordTranslationRepository french) {
+    public LanguageAwareTranslationsRepository(FrenchWordTranslationRepository french, GermanWordTranslationRepository german) {
         this.french = french;
+        this.german = german;
     }
 
     @Override
@@ -21,7 +23,7 @@ public class LanguageAwareTranslationsRepository implements WordTranslationRepos
     public List<String> translationsForWord(String word, Lang lang) {
         return switch (lang) {
             case French -> french.translationsForWord(word);
-            case German -> List.of("NOT IMPLEMENTED");
+            case German -> german.translationsForWord(word);
         };
     }
 }

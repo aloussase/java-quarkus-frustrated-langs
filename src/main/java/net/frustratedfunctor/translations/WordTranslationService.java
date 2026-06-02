@@ -18,7 +18,12 @@ public class WordTranslationService {
             throw new InvalidWordException("The word cannot be empty:" + word);
         }
 
-        final var wordDefs = repository.translationsForWord(word, Lang.parseOrDefault(lang));
+        final var wordDefs = repository
+                .translationsForWord(word, Lang.parseOrDefault(lang))
+                .stream()
+                .distinct()
+                .limit(5)
+                .toList();
 
         return new WordTranslation(
                 word,
