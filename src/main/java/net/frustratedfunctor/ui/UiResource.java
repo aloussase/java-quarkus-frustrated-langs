@@ -28,10 +28,13 @@ public class UiResource {
     @Path("getTranslationsDefinitions")
     @POST
     @Produces(MediaType.TEXT_HTML)
-    public TemplateInstance getTranslationsDefinitions(@FormParam("word") String word) {
+    public TemplateInstance getTranslationsDefinitions(
+            @FormParam("word") String word,
+            @FormParam("lang") String lang
+    ) {
         final var data = new WordTranslationsDefinitions(
                 translations.translate(word).translations(),
-                definitions.define(word).definitions()
+                definitions.define(word, lang).definitions()
         );
         return index.data("translationsDefinitions", data);
     }

@@ -10,7 +10,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 @ApplicationScoped
-public class JsoupWordDefinitionRepository implements WordDefinitionRepository {
+public class FrenchWordDefinitionRepository implements WordDefinitionRepository {
     @Override
     public List<String> definitionsForWord(String word) {
         try {

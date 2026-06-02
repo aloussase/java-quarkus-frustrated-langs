@@ -5,8 +5,11 @@ info:
 
 http:
   method: GET
-  url: "{{api.base_url}}/words/:word/translation"
+  url: "{{api.base_url}}/words/:word/translation?lang=de"
   params:
+    - name: lang
+      value: de
+      type: query
     - name: word
       value: voiture
       type: path
