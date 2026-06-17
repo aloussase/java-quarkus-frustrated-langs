@@ -16,7 +16,7 @@ import java.util.stream.Stream;
 class WordTranslationServiceTest {
 
     @InjectMock
-    WordTranslationRepository repository;
+    LanguageAwareTranslationsRepository repository;
 
     @MethodSource("strings")
     @ParameterizedTest
@@ -28,7 +28,7 @@ class WordTranslationServiceTest {
 
         Assertions.assertThrows(
                 InvalidWordException.class,
-                () -> sut.translate(s)
+                () -> sut.translate(s, "fr")
         );
     }
 
