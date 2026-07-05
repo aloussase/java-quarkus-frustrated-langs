@@ -46,6 +46,24 @@
     <h1>Frustrated Langs</h1>
 
     <div class="card">
+        <form method="post" action="/ui/ankiExport" enctype=multipart/form-data>
+            <small>Upload file to export to Anki.</small>
+            <label for="lang" class="stack">
+                Language
+                <select id="lang" name="lang" style="margin-bottom: 5px;">
+                    <option value="fr">French</option>
+                    <option value="de">German</option>
+                </select>
+            </label>
+            <label for="anki-export" class="stack">
+                File
+                <input type="file" id="anki-export" name="anki-export"/>
+            </label>
+            <input type="submit" value="Export" class="stack"/>
+        </form>
+    </div>
+
+    <div class="card">
         <small
                 style="margin-bottom: 3px;"
                 data-tooltip="We currently only support French to English"
